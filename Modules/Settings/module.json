@@ -1,0 +1,12 @@
+{
+    "name": "Settings",
+    "alias": "settings",
+    "description": "User settings module (profile, password, appearance, 2FA)",
+    "keywords": ["settings", "profile", "password"],
+    "priority": 80,
+    "providers": [
+        "Modules\\Settings\\App\\Providers\\SettingsServiceProvider"
+    ],
+    "files": [],
+    "requires": ["core", "auth"]
+}

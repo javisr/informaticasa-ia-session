@@ -1,0 +1,6 @@
+{
+    "Core": true,
+    "Auth": true,
+    "Settings": true,
+    "Dashboard": true
+}

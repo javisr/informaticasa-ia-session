@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Modules\Core\App\Models\User;
 
 test('password update page is displayed', function () {
     $user = User::factory()->create();

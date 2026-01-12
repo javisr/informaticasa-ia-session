@@ -1,0 +1,11 @@
+{
+    "name": "modules/auth",
+    "description": "Authentication module with Fortify integration",
+    "type": "laravel-module",
+    "autoload": {
+        "psr-4": {
+            "Modules\\Auth\\": "",
+            "Modules\\Auth\\App\\": "app/"
+        }
+    }
+}

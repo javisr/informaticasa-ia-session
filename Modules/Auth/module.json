@@ -1,0 +1,12 @@
+{
+    "name": "Auth",
+    "alias": "auth",
+    "description": "Authentication module with Fortify integration",
+    "keywords": ["auth", "fortify", "authentication"],
+    "priority": 90,
+    "providers": [
+        "Modules\\Auth\\App\\Providers\\AuthServiceProvider"
+    ],
+    "files": [],
+    "requires": ["core"]
+}

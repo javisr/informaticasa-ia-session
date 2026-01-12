@@ -1,0 +1,11 @@
+{
+    "name": "modules/dashboard",
+    "description": "Dashboard module with main application pages",
+    "type": "laravel-module",
+    "autoload": {
+        "psr-4": {
+            "Modules\\Dashboard\\": "",
+            "Modules\\Dashboard\\App\\": "app/"
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "name": "modules/settings",
+    "description": "User settings module (profile, password, appearance, 2FA)",
+    "type": "laravel-module",
+    "autoload": {
+        "psr-4": {
+            "Modules\\Settings\\": "",
+            "Modules\\Settings\\App\\": "app/"
+        }
+    }
+}

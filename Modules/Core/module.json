@@ -1,0 +1,12 @@
+{
+    "name": "Core",
+    "alias": "core",
+    "description": "Core module with User model and base functionality",
+    "keywords": ["core", "user"],
+    "priority": 100,
+    "providers": [
+        "Modules\\Core\\App\\Providers\\CoreServiceProvider"
+    ],
+    "files": [],
+    "requires": []
+}

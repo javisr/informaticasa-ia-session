@@ -1,0 +1,12 @@
+{
+    "name": "Dashboard",
+    "alias": "dashboard",
+    "description": "Dashboard module with main application pages",
+    "keywords": ["dashboard"],
+    "priority": 70,
+    "providers": [
+        "Modules\\Dashboard\\App\\Providers\\DashboardServiceProvider"
+    ],
+    "files": [],
+    "requires": ["core"]
+}
