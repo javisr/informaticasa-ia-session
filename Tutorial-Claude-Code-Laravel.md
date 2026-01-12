@@ -9,11 +9,14 @@ Guía completa para usar Claude Code en proyectos Laravel, desde cero hasta work
 3. [Primeros Pasos: Explorando Código](#3-primeros-pasos-explorando-código)
 4. [Editando Código con Claude Code](#4-editando-código-con-claude-code)
 5. [Ejecutando Comandos](#5-ejecutando-comandos)
+   - [5.5 Skills: Atajos de Productividad](#55-skills-atajos-de-productividad)
 6. [CLAUDE.md: El Cerebro del Proyecto](#6-claudemd-el-cerebro-del-proyecto)
 7. [Laravel Boost: Tu Superpoder](#7-laravel-boost-tu-superpoder)
 8. [Plan Mode: Planifica Antes de Ejecutar](#8-plan-mode-planifica-antes-de-ejecutar)
 9. [Workflows Profesionales](#9-workflows-profesionales)
 10. [Tips y Mejores Prácticas](#10-tips-y-mejores-prácticas)
+11. [Bajo el Capó: Agentes (Avanzado)](#11-bajo-el-capó-agentes-avanzado)
+12. [Crea tu Propio Agente (Avanzado)](#12-crea-tu-propio-agente-avanzado)
 
 ---
 
@@ -292,6 +295,51 @@ Claude Code puede ejecutar cualquier comando de terminal, lo que es esencial par
 ```
 > Crea un pull request con los cambios actuales
 ```
+
+### 5.5 Skills: Atajos de Productividad
+
+Las **skills** son comandos especiales que invocan flujos de trabajo predefinidos. Se ejecutan con `/nombre`.
+
+#### ¿Qué son las Skills?
+
+Son atajos que ejecutan tareas complejas con un solo comando. En lugar de escribir instrucciones largas, invocas una skill que ya sabe qué hacer.
+
+#### Skills Comunes
+
+| Skill | Qué hace |
+|-------|----------|
+| `/commit` | Analiza cambios, genera mensaje descriptivo, crea commit |
+| `/review-pr` | Revisa un PR y genera comentarios |
+
+#### Ejemplo: Usando /commit
+
+En lugar de:
+```
+> Mira los cambios en git, genera un mensaje de commit siguiendo
+  convenciones, y haz el commit
+```
+
+Simplemente escribe:
+```
+> /commit
+```
+
+Claude Code:
+1. Ejecuta `git status` y `git diff`
+2. Analiza los cambios
+3. Genera un mensaje descriptivo siguiendo convenciones
+4. Crea el commit (con tu aprobación)
+
+#### Cuándo Usar Skills vs Comandos Naturales
+
+| Situación | Usar |
+|-----------|------|
+| Commit estándar | `/commit` |
+| Commit con instrucciones específicas | Comando natural |
+| Revisar PR | `/review-pr 123` |
+| Tarea personalizada | Comando natural |
+
+Las skills son **atajos**, no reemplazos. Usa comandos naturales cuando necesites control específico.
 
 ### Ejercicio Práctico 3
 
@@ -600,7 +648,7 @@ Con todo lo aprendido, veamos cómo integrar Claude Code en un flujo de trabajo 
 ┌─────────────────────────────────────────────────────────────┐
 │  5. FINALIZAR                                               │
 │     > Ejecuta pint para formatear                           │
-│     > Haz commit con mensaje descriptivo                    │
+│     > /commit  ← Usa la skill para commit automático        │
 │     > Crea el PR                                            │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -715,9 +763,11 @@ Si hay errores:
 
 ```
 > Ejecuta pint para formatear el código
-> Haz commit con un mensaje descriptivo
+> /commit
 > Crea un PR para esta feature
 ```
+
+**Tip**: Usar `/commit` en lugar de pedir un commit manualmente garantiza un mensaje bien formateado siguiendo las convenciones del proyecto.
 
 ---
 
@@ -791,6 +841,515 @@ Aunque Claude Code es muy capaz, siempre:
 
 ---
 
+## 11. Bajo el Capó: Agentes (Avanzado)
+
+Esta sección es **opcional** y está dirigida a usuarios que quieren entender cómo funciona Claude Code internamente.
+
+### 11.1 ¿Qué son los Agentes?
+
+Los agentes son **subprocesos especializados** que Claude Code lanza automáticamente para tareas complejas. Piensa en ellos como asistentes especializados que Claude Code convoca cuando necesita ayuda específica.
+
+### 11.2 Tipos de Agentes
+
+| Agente | Especialidad | Cuándo se usa |
+|--------|--------------|---------------|
+| **Explore** | Explorar codebases grandes | Búsquedas complejas, entender arquitectura |
+| **Plan** | Diseñar implementaciones | Plan Mode, decisiones arquitectónicas |
+| **General Purpose** | Tareas multi-paso | Investigación, tareas complejas |
+
+### 11.3 Cómo Funcionan
+
+Cuando haces una pregunta compleja como:
+
+```
+> ¿Cómo funciona el sistema de autenticación en este proyecto?
+```
+
+Claude Code puede:
+
+1. Detectar que es una búsqueda compleja
+2. Lanzar un **agente Explore** en segundo plano
+3. El agente busca en múltiples archivos y patrones
+4. Devuelve un resumen consolidado
+
+**Tú no ves esto directamente**, pero explica por qué algunas respuestas tardan más y son más completas.
+
+### 11.4 Plan Mode y el Agente Plan
+
+Cuando entras en Plan Mode, Claude Code usa el **agente Plan** que:
+
+- Analiza la tarea completa
+- Explora archivos relevantes
+- Considera patrones existentes
+- Diseña una solución coherente
+
+Por eso Plan Mode produce planes tan detallados: hay un agente especializado trabajando.
+
+### 11.5 Cuándo Claude Code Usa Agentes
+
+| Tipo de tarea | ¿Usa agentes? |
+|---------------|---------------|
+| Leer un archivo específico | No |
+| Editar una línea | No |
+| Explorar cómo funciona X | **Sí** (Explore) |
+| Planificar feature compleja | **Sí** (Plan) |
+| Investigar bug en múltiples archivos | **Sí** (General) |
+
+### 11.6 Implicaciones Prácticas
+
+**Para el usuario:**
+- Las tareas complejas pueden tardar más (los agentes trabajan)
+- Los resultados de exploraciones son más completos
+- Plan Mode produce planes de mayor calidad
+
+**No necesitas hacer nada especial**: Claude Code decide automáticamente cuándo usar agentes. Pero entender que existen te ayuda a:
+
+- Tener paciencia con tareas complejas
+- Confiar en que las exploraciones son exhaustivas
+- Entender por qué Plan Mode es tan efectivo
+
+---
+
+## 12. Crea tu Propio Agente (Avanzado)
+
+¿Qué pasa si quieres automatizar tareas específicas de tu proyecto? El **Agent SDK** te permite crear agentes personalizados que usan las mismas capacidades de Claude Code en tus propias aplicaciones.
+
+### 12.1 ¿Qué es el Agent SDK?
+
+El Agent SDK es una librería que te da acceso programático a las capacidades de Claude Code:
+
+| Aspecto | Claude Code (CLI) | Agent SDK |
+|---------|-------------------|-----------|
+| **Uso** | Interactivo en terminal | Programático en tu código |
+| **Control** | Manual por usuario | Automatizado por tu app |
+| **Casos de uso** | Desarrollo diario | CI/CD, scripts, bots |
+
+### 12.2 Instalación
+
+**Prerrequisitos:**
+- Claude Code instalado y autenticado
+- Node.js 18+ (TypeScript) o Python 3.10+
+- API key de Anthropic
+
+**TypeScript:**
+```bash
+mkdir mi-agente && cd mi-agente
+npm init -y
+npm install @anthropic-ai/claude-code
+npm install -D typescript @types/node tsx
+```
+
+**Python:**
+```bash
+pip install claude-code-sdk
+# o con uv
+uv add claude-code-sdk
+```
+
+**Configurar API Key:**
+```bash
+# .env
+ANTHROPIC_API_KEY=tu-api-key-aqui
+```
+
+### 12.3 Tu Primer Agente
+
+Un agente simple que analiza código:
+
+**TypeScript:**
+```typescript
+// mi-agente.ts
+import { query } from "@anthropic-ai/claude-code";
+
+async function main() {
+  for await (const message of query({
+    prompt: "Lista todos los modelos de Laravel en este proyecto",
+    options: {
+      allowedTools: ["Glob", "Read"],  // Solo lectura
+    }
+  })) {
+    if (message.type === "result") {
+      console.log(message.result);
+    }
+  }
+}
+
+main();
+```
+
+**Python:**
+```python
+# mi_agente.py
+import asyncio
+from claude_code_sdk import query, ClaudeCodeOptions
+
+async def main():
+    async for message in query(
+        prompt="Lista todos los modelos de Laravel en este proyecto",
+        options=ClaudeCodeOptions(
+            allowed_tools=["Glob", "Read"]
+        )
+    ):
+        if hasattr(message, "result"):
+            print(message.result)
+
+asyncio.run(main())
+```
+
+**Ejecutar:**
+```bash
+# TypeScript
+npx tsx mi-agente.ts
+
+# Python
+python mi_agente.py
+```
+
+### 12.4 Herramientas Disponibles
+
+Controla qué puede hacer tu agente con `allowedTools`:
+
+| Herramientas | Capacidad |
+|--------------|-----------|
+| `Read`, `Glob`, `Grep` | Solo lectura (seguro) |
+| `Read`, `Edit`, `Write` | Lectura y escritura |
+| `Read`, `Edit`, `Bash` | Todo incluido comandos |
+| `WebSearch`, `WebFetch` | Acceso a internet |
+
+### 12.5 Caso Práctico: Agente de Code Review para Laravel
+
+Vamos a crear un agente que revisa código Laravel antes de cada PR, detectando problemas de seguridad, performance y convenciones.
+
+**Estructura del proyecto:**
+```
+laravel-reviewer/
+├── package.json
+├── tsconfig.json
+├── .env
+└── src/
+    └── reviewer.ts
+```
+
+**El agente completo (TypeScript):**
+
+```typescript
+// src/reviewer.ts
+import { query } from "@anthropic-ai/claude-code";
+
+interface ReviewResult {
+  approved: boolean;
+  securityIssues: Issue[];
+  performanceIssues: Issue[];
+  conventionIssues: Issue[];
+  suggestions: string[];
+}
+
+interface Issue {
+  file: string;
+  line?: number;
+  severity: "critical" | "warning" | "info";
+  description: string;
+  fix?: string;
+}
+
+async function reviewLaravelCode(files: string[]): Promise<ReviewResult> {
+  let output = "";
+
+  const prompt = `Eres un reviewer experto en Laravel 12. Analiza estos archivos:
+
+${files.map(f => `- ${f}`).join("\n")}
+
+Revisa específicamente:
+
+1. **SEGURIDAD**
+   - SQL injection (uso de DB::raw sin sanitizar)
+   - XSS (datos sin escapar en vistas)
+   - Mass assignment (sin $fillable/$guarded)
+   - Autenticación/autorización faltante
+
+2. **PERFORMANCE**
+   - N+1 queries (falta eager loading)
+   - Queries en loops
+   - Falta de índices en migraciones
+   - Cache no utilizado donde debería
+
+3. **CONVENCIONES LARAVEL**
+   - Validación inline en controllers (debería usar Form Request)
+   - Lógica de negocio en controllers (debería estar en Services/Actions)
+   - Nombres que no siguen convenciones
+   - Falta de return types
+
+Responde en JSON con esta estructura exacta:
+{
+  "approved": boolean,
+  "securityIssues": [{"file": "", "line": 0, "severity": "", "description": "", "fix": ""}],
+  "performanceIssues": [...],
+  "conventionIssues": [...],
+  "suggestions": ["sugerencia general 1", "..."]
+}
+
+Si no hay issues de una categoría, devuelve array vacío.
+Solo responde con el JSON, sin explicaciones adicionales.`;
+
+  for await (const message of query({
+    prompt,
+    options: {
+      allowedTools: ["Read", "Glob", "Grep"],
+      model: "sonnet", // Bueno para análisis, más económico que opus
+    }
+  })) {
+    if (message.type === "result") {
+      output += message.result;
+    }
+  }
+
+  // Extraer JSON de la respuesta
+  const jsonMatch = output.match(/\{[\s\S]*\}/);
+  if (!jsonMatch) {
+    throw new Error("No se pudo parsear el resultado del review");
+  }
+
+  return JSON.parse(jsonMatch[0]);
+}
+
+function printReview(result: ReviewResult) {
+  console.log("\n" + "=".repeat(60));
+  console.log("📋 RESULTADO DEL CODE REVIEW");
+  console.log("=".repeat(60) + "\n");
+
+  // Seguridad
+  if (result.securityIssues.length > 0) {
+    console.log("🔴 SEGURIDAD:");
+    result.securityIssues.forEach(issue => {
+      const location = issue.line ? `:${issue.line}` : "";
+      console.log(`   ${issue.file}${location}`);
+      console.log(`   └─ [${issue.severity.toUpperCase()}] ${issue.description}`);
+      if (issue.fix) {
+        console.log(`      Fix: ${issue.fix}`);
+      }
+    });
+    console.log();
+  }
+
+  // Performance
+  if (result.performanceIssues.length > 0) {
+    console.log("🟡 PERFORMANCE:");
+    result.performanceIssues.forEach(issue => {
+      const location = issue.line ? `:${issue.line}` : "";
+      console.log(`   ${issue.file}${location}`);
+      console.log(`   └─ [${issue.severity.toUpperCase()}] ${issue.description}`);
+      if (issue.fix) {
+        console.log(`      Fix: ${issue.fix}`);
+      }
+    });
+    console.log();
+  }
+
+  // Convenciones
+  if (result.conventionIssues.length > 0) {
+    console.log("🔵 CONVENCIONES:");
+    result.conventionIssues.forEach(issue => {
+      const location = issue.line ? `:${issue.line}` : "";
+      console.log(`   ${issue.file}${location}`);
+      console.log(`   └─ [${issue.severity.toUpperCase()}] ${issue.description}`);
+      if (issue.fix) {
+        console.log(`      Fix: ${issue.fix}`);
+      }
+    });
+    console.log();
+  }
+
+  // Sugerencias
+  if (result.suggestions.length > 0) {
+    console.log("💡 SUGERENCIAS:");
+    result.suggestions.forEach((s, i) => {
+      console.log(`   ${i + 1}. ${s}`);
+    });
+    console.log();
+  }
+
+  // Veredicto
+  console.log("=".repeat(60));
+  if (result.approved) {
+    console.log("✅ APROBADO - El código está listo para merge");
+  } else {
+    console.log("❌ RECHAZADO - Hay issues que deben resolverse");
+  }
+  console.log("=".repeat(60) + "\n");
+}
+
+// Main
+async function main() {
+  const args = process.argv.slice(2);
+
+  if (args.length === 0) {
+    // Si no hay argumentos, revisar archivos modificados en git
+    const { execSync } = await import("child_process");
+    const gitFiles = execSync("git diff --name-only HEAD~1 HEAD -- '*.php'")
+      .toString()
+      .trim()
+      .split("\n")
+      .filter(f => f.length > 0);
+
+    if (gitFiles.length === 0) {
+      console.log("No hay archivos PHP modificados para revisar");
+      process.exit(0);
+    }
+
+    console.log(`Revisando ${gitFiles.length} archivo(s) modificado(s)...`);
+    const result = await reviewLaravelCode(gitFiles);
+    printReview(result);
+    process.exit(result.approved ? 0 : 1);
+  } else {
+    // Revisar archivos específicos
+    console.log(`Revisando ${args.length} archivo(s)...`);
+    const result = await reviewLaravelCode(args);
+    printReview(result);
+    process.exit(result.approved ? 0 : 1);
+  }
+}
+
+main().catch(err => {
+  console.error("Error:", err.message);
+  process.exit(1);
+});
+```
+
+### 12.6 Integrar con CI/CD
+
+El agente puede ejecutarse automáticamente en tu pipeline:
+
+**GitHub Actions:**
+```yaml
+# .github/workflows/code-review.yml
+name: AI Code Review
+
+on:
+  pull_request:
+    paths:
+      - '**.php'
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # Para comparar con commit anterior
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install reviewer
+        run: |
+          cd tools/laravel-reviewer
+          npm install
+
+      - name: Run AI Review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          cd tools/laravel-reviewer
+          npx tsx src/reviewer.ts
+```
+
+### 12.7 Caso Práctico 2: Generador de Tests
+
+Un agente que genera tests Pest para código existente:
+
+```typescript
+// test-generator.ts
+import { query } from "@anthropic-ai/claude-code";
+
+async function generateTests(controllerPath: string) {
+  for await (const message of query({
+    prompt: `Lee el archivo ${controllerPath} y genera tests Pest completos.
+
+Requisitos:
+- Usa Pest v4 syntax
+- Incluye tests para todos los métodos públicos
+- Usa factories para crear datos
+- Incluye happy path, error cases y edge cases
+- Usa RefreshDatabase
+- Sigue las convenciones de CLAUDE.md
+
+Crea el archivo de test en la ubicación correcta (tests/Feature/...).
+Después de crear el test, ejecútalo para verificar que pasa.`,
+    options: {
+      allowedTools: ["Read", "Glob", "Write", "Bash"],
+      permissionMode: "acceptEdits", // Auto-aprobar ediciones
+    }
+  })) {
+    if (message.type === "result") {
+      console.log(message.result);
+    }
+  }
+}
+
+// Uso: npx tsx test-generator.ts app/Http/Controllers/ProductController.php
+generateTests(process.argv[2]);
+```
+
+### 12.8 Permisos y Seguridad
+
+Es crítico controlar qué puede hacer tu agente:
+
+```typescript
+// Agente de solo lectura (seguro)
+const readOnlyOptions = {
+  allowedTools: ["Read", "Glob", "Grep"],
+  permissionMode: "bypassPermissions"
+};
+
+// Agente que puede editar (requiere cuidado)
+const editOptions = {
+  allowedTools: ["Read", "Edit", "Glob"],
+  permissionMode: "acceptEdits"  // Auto-aprueba ediciones
+};
+
+// Agente con aprobación manual (más seguro)
+const manualApprovalOptions = {
+  allowedTools: ["Read", "Edit", "Bash"],
+  canUseTool: async (toolName, input) => {
+    console.log(`Agente quiere usar: ${toolName}`);
+    console.log(`Input: ${JSON.stringify(input, null, 2)}`);
+
+    // En producción, preguntarías al usuario
+    const approved = await askUserForApproval();
+
+    return approved
+      ? { behavior: "allow", updatedInput: input }
+      : { behavior: "deny", message: "Rechazado por usuario" };
+  }
+};
+```
+
+### 12.9 Crear un Agente con Claude Code
+
+¿Lo mejor? Puedes usar Claude Code para crear tu agente:
+
+```
+> Crea un agente con el Agent SDK que analice las migraciones de Laravel
+  y detecte problemas potenciales como:
+  - Columnas que deberían tener índices
+  - Foreign keys sin onDelete
+  - Cambios que podrían causar downtime
+
+  El agente debe poder ejecutarse en CI/CD y retornar exit code 1 si hay problemas.
+```
+
+Claude Code generará el código completo del agente, siguiendo las convenciones de tu proyecto.
+
+### Ejercicio Práctico 7
+
+1. Instala el Agent SDK en un directorio `tools/` de tu proyecto
+2. Crea un agente simple que liste todos los modelos sin factory
+3. Ejecuta el agente y verifica que funciona
+4. (Bonus) Intégralo con un git hook pre-commit
+
+---
+
 ## Resumen
 
 Claude Code transforma cómo desarrollas en Laravel:
@@ -798,12 +1357,14 @@ Claude Code transforma cómo desarrollas en Laravel:
 1. **Explora** tu código y responde preguntas
 2. **Edita** archivos siguiendo tus convenciones
 3. **Ejecuta** comandos de terminal (artisan, npm, git)
-4. **CLAUDE.md** define las reglas de tu proyecto
-5. **Laravel Boost** da superpoderes para Laravel
-6. **Plan Mode** para tareas complejas
-7. **Workflows profesionales** para calidad consistente
+4. **Skills** como `/commit` para tareas frecuentes
+5. **CLAUDE.md** define las reglas de tu proyecto
+6. **Laravel Boost** da superpoderes para Laravel
+7. **Plan Mode** para tareas complejas
+8. **Workflows profesionales** para calidad consistente
+9. **Agent SDK** para crear automatizaciones personalizadas
 
-La clave es empezar simple (preguntar, leer) y gradualmente usar features más avanzadas (editar, plan mode, workflows completos).
+La clave es empezar simple (preguntar, leer) y gradualmente usar features más avanzadas (editar, plan mode, agentes personalizados).
 
 ---
 
@@ -820,6 +1381,8 @@ La clave es empezar simple (preguntar, leer) y gradualmente usar features más a
 ## Recursos Adicionales
 
 - [Documentación oficial de Claude Code](https://docs.anthropic.com/claude-code)
+- [Agent SDK - Documentación](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/sdk)
+- [Agent SDK - Ejemplos](https://github.com/anthropics/claude-code-sdk-demos)
 - [Laravel Boost](https://github.com/laravel/mcp)
 - [Ejemplos de CLAUDE.md](https://github.com/anthropics/claude-code/tree/main/examples)
 
