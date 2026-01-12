@@ -37,6 +37,26 @@ This application is a Laravel application and its main Laravel ecosystems packag
 ## Application Structure & Architecture
 - Stick to existing directory structure; don't create new base folders without approval.
 - Do not change the application's dependencies without approval.
+- This project uses **Laravel Modules** (`nwidart/laravel-modules` v12) for modular architecture. Backend code is organized into modules under `Modules/`.
+
+### Laravel Modules
+- Refer to `docs/architecture/laravel-modules-llms.md` for comprehensive Laravel Modules documentation.
+- **Always prefer `module:make-*` artisan commands over native `make:*` commands** when creating components within a module (e.g., `module:make-controller`, `module:make-model`, `module:make-migration`). This ensures files are placed in the correct module directory with proper namespaces.
+- Module namespaces follow the pattern `Modules\{ModuleName}\App\*`.
+
+### Project Documentation
+The `docs/` folder contains project documentation organized by purpose:
+
+| Folder | Purpose |
+|--------|---------|
+| `docs/architecture/` | Technical architecture documentation and package references |
+| `docs/features/` | Feature plans, implementation checklists, and changelog |
+
+| File | Description |
+|------|-------------|
+| `docs/architecture/laravel-modules-llms.md` | Laravel Modules v12 comprehensive reference for AI assistants |
+| `docs/features/CHANGELOG.md` | Tracks all features and significant changes applied to the project |
+| `docs/features/migrate_codebase_to_laravel_module.plan.md` | Migration plan checklist for Laravel Modules architecture |
 
 ## Frontend Bundling
 - If the user doesn't see a frontend change reflected in the UI, it could mean they need to run `npm run build`, `npm run dev`, or `composer run dev`. Ask them.
