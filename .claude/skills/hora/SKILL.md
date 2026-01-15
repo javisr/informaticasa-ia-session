@@ -42,7 +42,7 @@ Ejemplos de conversion:
 Ejecuta el script con la zona horaria:
 
 ```bash
-bash .claude/skills/hora/get-time.sh "ZONA_HORARIA"
+bash .claude/scripts/get-time.sh "ZONA_HORARIA"
 ```
 
 Reemplaza `ZONA_HORARIA` con la zona horaria IANA del paso 1.
