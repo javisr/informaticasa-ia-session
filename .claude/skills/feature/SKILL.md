@@ -76,7 +76,25 @@ Piensa en casos raros y problematicos:
 - Datos historicos vs nuevos
 - Expiracion de tokens/links
 
-### Paso 5: Puntos de Seguridad (CRITICO)
+### Paso 5: Criterios de Aceptacion
+
+Define criterios claros y verificables:
+
+**Formato DADO/CUANDO/ENTONCES:**
+```
+- [ ] DADO [contexto], CUANDO [accion], ENTONCES [resultado esperado]
+```
+
+**Tipos de criterios:**
+- **Funcionales**: Comportamientos que DEBEN funcionar
+- **Calidad**: Tests necesarios, cobertura, performance
+- **UX**: Mensajes de error, estados de carga, accesibilidad
+
+Ejemplo:
+- [ ] DADO un usuario autenticado, CUANDO sube una imagen > 5MB, ENTONCES ve mensaje "Imagen muy grande, maximo 5MB"
+- [ ] DADO un admin, CUANDO elimina un usuario, ENTONCES el usuario se desactiva (soft delete)
+
+### Paso 6: Puntos de Seguridad (CRITICO)
 
 SIEMPRE identifica:
 
@@ -100,7 +118,7 @@ SIEMPRE identifica:
 - No loguear datos sensibles
 - Encriptar datos que lo requieran
 
-### Paso 6: Definir Alcance
+### Paso 7: Definir Alcance
 
 Crea listas explicitas:
 
@@ -112,7 +130,7 @@ Crea listas explicitas:
 - Funcionalidades para versiones futuras
 - Casos que NO se manejaran (y por que)
 
-### Paso 7: Generar Documento
+### Paso 8: Generar Documento
 
 Si el usuario esta satisfecho con el analisis, genera el documento en:
 `docs/features/[nombre-feature].plan.md`
@@ -125,6 +143,7 @@ El documento debe incluir:
 - Alcance (IN/OUT)
 - Flujos principales
 - Edge cases con comportamiento esperado
+- Criterios de aceptacion (funcionales, calidad, UX)
 - Checklist de seguridad
 - Modelo de datos (si aplica)
 - Preguntas pendientes (si quedan)

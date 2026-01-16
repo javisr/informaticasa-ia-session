@@ -80,7 +80,29 @@ Esta es la parte MAS IMPORTANTE. Piensa en:
 - Que pasa con zonas horarias diferentes?
 - Que pasa con datos antiguos vs nuevos?
 
-### Fase 6: Puntos de Seguridad (CRITICO)
+### Fase 6: Criterios de Aceptacion
+
+Define criterios claros y verificables para saber cuando la feature esta COMPLETA:
+
+**Criterios funcionales:**
+- Que debe pasar para considerar la feature "terminada"?
+- Que comportamientos especificos deben funcionar?
+- Que validaciones deben estar implementadas?
+
+**Criterios de calidad:**
+- Tests unitarios y de integracion necesarios
+- Cobertura minima esperada
+- Performance aceptable (tiempos de respuesta, etc.)
+
+**Criterios de UX:**
+- Mensajes de error claros para el usuario
+- Estados de carga/feedback visual
+- Accesibilidad (si aplica)
+
+Formato recomendado:
+- [ ] **DADO** [contexto], **CUANDO** [accion], **ENTONCES** [resultado esperado]
+
+### Fase 7: Puntos de Seguridad (CRITICO)
 
 Identifica SIEMPRE estos puntos peligrosos:
 
@@ -104,7 +126,7 @@ Identifica SIEMPRE estos puntos peligrosos:
 - Hay datos que deben encriptarse?
 - Se loguea informacion sensible?
 
-### Fase 7: Generar Documento
+### Fase 8: Generar Documento
 
 Genera un documento en `docs/features/` con esta estructura:
 
@@ -141,6 +163,22 @@ Genera un documento en `docs/features/` con esta estructura:
 |------|------------------------|
 | [Caso raro 1] | [Como manejarlo] |
 | [Caso raro 2] | [Como manejarlo] |
+
+## Criterios de Aceptacion
+
+### Funcionales
+- [ ] **DADO** [contexto], **CUANDO** [accion], **ENTONCES** [resultado esperado]
+- [ ] **DADO** [contexto], **CUANDO** [accion], **ENTONCES** [resultado esperado]
+
+### Calidad
+- [ ] Tests unitarios para [componente/servicio]
+- [ ] Tests de integracion para [flujo]
+- [ ] Tiempo de respuesta < [X]ms para [operacion]
+
+### UX
+- [ ] Mensajes de error descriptivos
+- [ ] Estados de carga visibles
+- [ ] [Otros criterios de UX]
 
 ## Puntos de Seguridad
 
